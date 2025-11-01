@@ -3,23 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MSS RANA Logo (Static)</title>
+    <title>MSS RANA Logo (Final Fixed)</title>
 
     <!-- Google Fonts -->
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Great+Vibes&family=Poppins:wght@600&display=swap"
       rel="stylesheet"
+      crossorigin="anonymous"
     />
 
     <style>
-      /* ===== Reset ===== */
       * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
 
-      /* ===== Background ===== */
       body {
         height: 100vh;
         display: flex;
@@ -28,7 +27,6 @@
         background: radial-gradient(circle at center, #0a0a0a 0%, #000 100%);
       }
 
-      /* ===== Logo Container ===== */
       .logo-container {
         border: 10px solid #eed705;
         position: relative;
@@ -40,7 +38,6 @@
           inset 0 0 25px rgba(255, 255, 255, 0.05);
       }
 
-      /* ===== Decorative Outer Ring ===== */
       .logo-container::before {
         content: "";
         position: absolute;
@@ -61,7 +58,6 @@
         z-index: -1;
       }
 
-      /* ===== Main Logo Text (MSS) ===== */
       .logo-container h1 {
         font-family: "Playfair Display", serif;
         font-size: 140px;
@@ -74,7 +70,6 @@
         margin-bottom: 25px;
       }
 
-      /* ===== Subtext (RANA) ===== */
       .logo-container h3 {
         position: relative;
         font-family: "Poppins", sans-serif;
@@ -99,7 +94,6 @@
         text-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
       }
 
-      /* ===== Optional Slogan ===== */
       .slogan {
         margin-top: 15px;
         font-family: "Great Vibes", cursive;
@@ -109,7 +103,6 @@
         text-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
       }
 
-      /* ===== Download Button ===== */
       #downloadSvg {
         position: fixed;
         bottom: 40px;
@@ -149,17 +142,17 @@
 
       async function downloadSvg() {
         try {
-          // Wait a bit to ensure fonts and CSS are loaded
-          await new Promise((resolve) => setTimeout(resolve, 800));
+          // Wait for all fonts & CSS
+          await document.fonts.ready;
+          await new Promise((r) => setTimeout(r, 500));
 
-          // Convert to SVG
           const dataUrl = await htmlToImage.toSvg(logoDiv, {
-            backgroundColor: "#000", // ensures dark background is preserved
-            skipFonts: false,
-            quality: 1,
+            backgroundColor: "#000",
+            style: {
+              WebkitTextFillColor: "#fff",
+            },
           });
 
-          // Trigger download
           const link = document.createElement("a");
           link.download = "mss_rana_logo.svg";
           link.href = dataUrl;
@@ -171,7 +164,6 @@
       }
 
       window.addEventListener("load", () => {
-        // Run only after fonts and CSS are ready
         button.addEventListener("click", downloadSvg);
       });
     </script>
