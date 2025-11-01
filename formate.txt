@@ -1,0 +1,49 @@
+MSS-RANA-Logo/
+│
+├─ Vector/
+│   ├─ MSS-RANA.svg
+│   ├─ MSS-RANA.pdf
+│
+├─ Transparent/
+│   ├─ MSS-RANA-White.png
+│   ├─ MSS-RANA-Color.png
+│
+├─ SocialMedia/
+│   ├─ MSS-RANA-Instagram.jpg
+│   ├─ MSS-RANA-Facebook.png
+│
+└─ Source/
+    ├─ MSS-RANA.ai
+    └─ MSS-RANA.psd
+
+MSS
+𝓜𝓢𝓢
+𝕄𝕊𝕊
+̷M̷̷S̷̷S̷
+MƧƧ
+̠M̠̠S̠̠S̠
+M§§
+[̲̅M][̲̅S][̲̅S]
+̶M̶̶S̶̶S̶
+҉M҉҉S҉҉S҉
+
+
+
+<script type="module">
+    import * as htmlToImage from "https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/+esm";
+
+    const logoDiv = document.querySelector(".logo");
+
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      `<button id="downloadSvg">Download SVG</button>`
+    );
+
+    document.getElementById("downloadSvg").onclick = async () => {
+      const dataUrl = await htmlToImage.toSvg(logoDiv);
+      const link = document.createElement("a");
+      link.download = "logo.svg";
+      link.href = dataUrl;
+      link.click();
+    };
+</script>
